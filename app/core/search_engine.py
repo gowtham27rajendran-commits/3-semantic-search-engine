@@ -68,9 +68,6 @@ class FAISSIndex:
     - <10K docs:    IndexFlatIP (exact, brute force) — simple, no training needed
     - 10K–1M docs:  IndexIVFFlat (inverted file, ~10x faster) — needs training
     - >1M docs:     IndexIVFPQ (product quantization, 10x memory reduction) — lossy but scalable
-
-    We use IndexFlatIP here for correctness. Switch to IVFFlat for scale.
-    IP = inner product. Since vectors are L2-normalized, IP == cosine similarity.
     """
     def __init__(self, dim: int = 384):
         self.dim = dim
@@ -145,7 +142,7 @@ class SemanticSearchEngine:
                 results.append(SearchResult(document=doc, score=score, rank=rank))
         return results
 
-    # TODO: Implement hybrid search
+    #Implement hybrid search
     def hybrid_search(self, query: str, top_k: int = 10, alpha: float = 0.7):
         """
         Combine semantic + keyword search using Reciprocal Rank Fusion.
