@@ -1,8 +1,4 @@
-"""
-Semantic Search Engine — Core
 
-Uses sentence-transformers for embeddings + FAISS for approximate nearest-neighbour search.
-"""
 import numpy as np
 import faiss
 import json
