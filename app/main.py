@@ -7,7 +7,6 @@ import numpy as np
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, validator
-
 from app.core.search_engine import SemanticSearchEngine, Document
 
 
@@ -46,8 +45,6 @@ app.add_middleware(
 
 
 engine = SemanticSearchEngine()
-
-
 
 class DocumentPayload(BaseModel):
     id: Optional[str] = None
@@ -110,8 +107,6 @@ async def root():
         "version": "2.0.0",
         "status": "running"
     }
-
-
 
 @app.post("/index")
 async def index_documents(req: IndexRequest):
@@ -189,8 +184,6 @@ async def search_documents(req: SearchRequest):
             detail=f"Search failed: {str(e)}"
         )
 
-
-
 @app.delete("/documents/{document_id}")
 async def delete_document(document_id: str):
 
@@ -218,8 +211,6 @@ async def delete_document(document_id: str):
             status_code=500,
             detail=f"Deletion failed: {str(e)}"
         )
-
-
 
 @app.get("/documents/{document_id}")
 async def get_document(document_id: str):
@@ -272,13 +263,3 @@ async def stats():
     }
 
 
-
-"""
-Run locally:
-
-uvicorn app.main:app --reload
-
-Production:
-
-gunicorn -w 4 -k uvicorn.workers.UvicornWorker app.main:app
-"""
